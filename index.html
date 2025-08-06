@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Disclaimer UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a4f 0%, #0c1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e0f2ff;
+        }
+
+        .disclaimer-card {
+            background: rgba(12, 22, 45, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(64, 156, 255, 0.2);
+            transform: scale(0.95);
+            animation: scaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+
+        .card-header {
+            padding: 30px;
+            background: rgba(24, 42, 75, 0.7);
+            border-bottom: 1px solid rgba(64, 156, 255, 0.3);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #409CFF 0%, #0040A0 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 92, 230, 0.3);
+        }
+
+        .icon-container i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .title-group h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #8ac6ff, #5da8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .title-group p {
+            font-size: 16px;
+            color: #a2c8f4;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .disclaimer-content {
+            line-height: 1.7;
+            color: #c3d8f0;
+            font-size: 17px;
+        }
+
+        .disclaimer-content p {
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 3px solid rgba(64, 156, 255, 0.5);
+            padding-left: 15px;
+        }
+
+        .highlight {
+            color: #5da8ff;
+            font-weight: 600;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(64, 156, 255, 0.4), transparent);
+            margin: 25px 0;
+        }
+
+        .card-footer {
+            padding: 25px 30px;
+            background: rgba(18, 32, 58, 0.7);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px solid rgba(64, 156, 255, 0.2);
+        }
+
+        .accept-btn {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 16px 38px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(46, 204, 113, 0.25);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .accept-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4);
+        }
+
+        .decline-btn {
+            background: transparent;
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.4);
+            padding: 16px 38px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .decline-btn:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Scrollbar styling */
+        .card-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .card-body::-webkit-scrollbar-track {
+            background: rgba(10, 20, 40, 0.4);
+            border-radius: 4px;
+        }
+
+        .card-body::-webkit-scrollbar-thumb {
+            background: linear-gradient(#409CFF, #0066CC);
+            border-radius: 4px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .card-header, .card-body, .card-footer {
+                padding: 25px 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .title-group h1 {
+                font-size: 24px;
+            }
+            
+            .accept-btn, .decline-btn {
+                min-width: 100%;
+                padding: 14px;
+            }
+        }
+
+        /* Glow animation */
+        .disclaimer-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ccff, #33ff00);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.15;
+            border-radius: 26px;
+            animation: glow 8s linear infinite;
+        }
+
+        @keyframes glow {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="disclaimer-card">
+        <div class="card-header">
+            <div class="header-content">
+                <div class="icon-container">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="title-group">
+                    <h1>Important Disclaimer</h1>
+                    <p>Please read this carefully before proceeding</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <div class="disclaimer-content">
+                <p>The content and services provided on this platform are for informational purposes only and should not be construed as professional advice. While we strive for accuracy, we make no guarantees regarding the completeness or reliability of the information.</p>
+                
+                <p>By using our services, you acknowledge that <span class="highlight">any decisions you make are at your own risk</span>. We shall not be held liable for any losses, damages, or inconveniences arising from the use of our platform or reliance on the information provided.</p>
+                
+                <div class="divider"></div>
+                
+                <p>Financial content on this platform does not constitute investment advice. Cryptocurrency investments involve substantial risk. <span class="highlight">Never invest more than you can afford to lose</span>. Past performance is not indicative of future results.</p>
+                
+                <p>Third-party links may direct you to websites not operated by us. We have no control over these sites and assume no responsibility for their content, privacy policies, or practices.</p>
+            </div>
+        </div>
+        
+        <div class="card-footer">
+            <button class="accept-btn">
+                <i class="fas fa-check-circle"></i> Accept & Continue
+            </button>
+            <button class="decline-btn">
+                <i class="fas fa-times-circle"></i> Decline
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Simple animation enhancement
+        document.querySelector('.accept-btn').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            setTimeout(() => {
+                alert('Disclaimer accepted! Redirecting...');
+            }, 1500);
+        });
+        
+        document.querySelector('.decline-btn').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Leaving...';
+            setTimeout(() => {
+                alert('You declined the disclaimer. Closing application.');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
